@@ -123,24 +123,31 @@
     <button class="btn o" type="button" id="pr">Imprimir</button>
   </div>
   <div class="ok" id="nx" hidden></div>
+  <div class="row no" id="afterFin" hidden><button class="btn" type="button" id="nw2">Crear nuevo registro</button><a class="btn o" href="#s7" id="verRegs">Ver registros guardados</a></div>
   <div class="row no"><button class="btn" type="button" id="nw">Nuevo registro</button><button class="btn o" type="button" id="cl">Borrar todo</button></div>
   <div class="l" style="margin-top:18px">Envíos de esta sesión</div>
   <ul class="hl" id="hl"><li>Aún no hay envíos.</li></ul>
 </div></section>
 
 <section class="step" id="s7"><div class="card">
-  <h2><i>7</i>Registros guardados en este teléfono</h2>
-  <p class="hint">Consulta las atenciones guardadas localmente, revisa su estado y descarga una copia individual. Los registros permanecen aquí aunque todavía no exista el servidor.</p>
-  <div class="row no" style="margin-bottom:12px"><button class="btn o" id="refreshRecords" type="button">Actualizar lista</button><button class="btn o" id="exportAll" type="button">Exportar concentrado JSON</button><button class="btn" id="syncAll" type="button">Intentar subir pendientes</button></div>
+  <h2><i>7</i>Registros guardados</h2>
+  <p class="hint">Atenciones guardadas en este teléfono. Cada tarjeta muestra los datos principales. Descarga una copia o súbela al servidor cuando haya conexión.</p>
+  <div class="rec-tools">
+    <button class="btn o" id="refreshRecords" type="button">Actualizar lista</button>
+    <button class="btn o" id="exportAll" type="button">Exportar concentrado JSON</button>
+    <button class="btn" id="syncAll" type="button">Intentar subir pendientes</button>
+  </div>
   <label class="f">Buscar por folio, paciente o estado<input id="recordSearch" type="text" placeholder="Escribe para filtrar..."></label>
   <div class="ok" id="recordSummary" style="margin:12px 0"></div>
   <div id="recordList" class="record-list"><p class="hint">Cargando registros locales…</p></div>
-  <div class="sep"></div>
-  <h3 style="margin:0 0 8px">Configuración de sincronización</h3>
-  <p class="hint">Escribe la URL base del servidor (por ejemplo https://tu-api.onrender.com). Guardar no envía nada: primero pulsa “Probar conexión”. Los pendientes se reintentan al abrir la app o recuperar la red.</p>
-  <label class="f">URL base del servidor (HTTPS)<input id="endpointUrl" type="url" inputmode="url" placeholder="https://tu-api.onrender.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-  <label class="f">Token de acceso (opcional; solo si el servidor lo exige)<input id="apiToken" type="password" autocomplete="off" spellcheck="false"></label><div class="row no" style="margin-top:10px"><button class="btn o" id="saveEndpoint" type="button">Guardar configuración</button><button class="btn o" id="testEndpoint" type="button">Probar conexión</button></div>
-  <p class="hint" id="apiStatus" role="status">API no configurada. Los registros se conservarán localmente.</p>
+  <details class="sync-box">
+    <summary>Configuración de sincronización (avanzado)</summary>
+    <p class="hint">Escribe la URL base del servidor (por ejemplo https://tu-api.onrender.com). Guardar no envía nada: primero pulsa “Probar conexión”. Los pendientes se reintentan al abrir la app o recuperar la red.</p>
+    <label class="f">URL base del servidor (HTTPS)<input id="endpointUrl" type="url" inputmode="url" placeholder="https://tu-api.onrender.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="f">Token de acceso (opcional; solo si el servidor lo exige)<input id="apiToken" type="password" autocomplete="off" spellcheck="false"></label>
+    <div class="row no" style="margin-top:10px"><button class="btn o" id="saveEndpoint" type="button">Guardar configuración</button><button class="btn o" id="testEndpoint" type="button">Probar conexión</button></div>
+    <p class="hint" id="apiStatus" role="status">API no configurada. Los registros se conservarán localmente.</p>
+  </details>
 </div></section>
 <footer>Registro de apoyo. Revisa los datos antes de entregarlos. La información se almacena en este navegador y dispositivo.</footer>
 

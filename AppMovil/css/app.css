@@ -125,3 +125,17 @@ body,header,.card,input,textarea,.chips span,nav a,#bd,.les li,.ok{transition:ba
 #apiStatus[data-state=ok]{color:#0f7a3c;font-weight:700}
 #apiStatus[data-state=err]{color:#b42318;font-weight:700}
 #apiStatus[data-state=off]{color:#8a5a00;font-weight:700}
+
+/* Fecha/hora: el texto no se corta */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;width:100%;max-width:100%;min-width:0;min-height:48px;font-size:16px}
+.grid>.f{min-width:0}
+/* Registros: tarjetas legibles */
+.rec-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.rec-grid{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0;font-size:14px}
+.rec-grid dt{color:var(--mute);font-weight:600}
+.rec-grid dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.record-item{gap:6px}
+/* Configuración de sincronización plegable */
+.sync-box{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sync-box summary{cursor:pointer;font-weight:700;color:var(--gd);font-size:16px}
+.sync-box[open] summary{margin-bottom:12px}
