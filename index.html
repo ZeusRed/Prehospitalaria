@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("pre_th")||"light"}catch(e){}</script>
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atención prehospitalaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#d3e4f4;--card:#fff;--ink:#0a2540;--mute:#35557a;--line:#b3cde6;--g:#7fb2e0;--gd:#0b3a66;--gl:#eef5fc;--on:#0a2540;--hd:#7fb2e0;--pill:#fff;--acc:#0b3a66;--onacc:#fff;--red:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#07121f;--card:#0d2036;--ink:#e3eefa;--mute:#9db7d4;--line:#1f3d5f;--g:#6fa8dc;--gd:#a9cdf0;--gl:#12304f;--on:#e3eefa;--hd:#0e2742;--pill:#0a1a2c;--acc:#6fa8dc;--onacc:#06192e;--red:#ff8a80}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(78px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--hd);border-bottom:1px solid var(--gd);padding:8px 14px 0}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.top b{font-weight:800;color:var(--gd)}
+.top small{color:var(--on)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--gd);background:var(--pill);font-weight:600;font-size:14px;padding:5px 12px;border-radius:99px;border:1px solid var(--pill)}
+nav a.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.ecg{position:relative;height:16px;overflow:hidden}
+.ecg svg{display:block;width:100%;height:100%}
+.ecg path{fill:none;stroke:var(--gd);stroke-width:2;stroke-linejoin:round}
+.cover{position:absolute;inset:0;background:var(--hd);transform-origin:100% 50%;will-change:transform}
+@supports(animation-timeline:scroll()){.cover{animation:draw linear both;animation-timeline:scroll(root)}}
+@keyframes draw{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.hero{padding:56px 18px 40px;max-width:760px;margin:auto}
+.hero h1{font-size:clamp(34px,8vw,60px);line-height:1.02;margin:0 0 14px;font-weight:800;color:var(--gd);letter-spacing:-.02em}
+.hero p{color:var(--mute);max-width:46ch;margin:0 0 22px}
+.btn{font:600 16px Figtree,sans-serif;border:0;border-radius:12px;padding:13px 20px;background:var(--acc);color:var(--onacc);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:var(--pill);color:var(--gd);border:1.5px solid var(--gd)}
+.step{max-width:760px;margin:0 auto;padding:28px 14px;min-height:70svh}
+@supports(animation-timeline:view()){.step>.card{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes lift{from{opacity:.4;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px}
+.card h2{margin:0;font-size:24px;display:flex;gap:10px;align-items:center;color:var(--gd)}
+.card h2 i{font-style:normal;background:var(--acc);color:var(--onacc);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
+.hint{color:var(--mute);margin:4px 0 18px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px;margin-bottom:2px}
+.f.w{grid-column:1/-1}
+.l{font-weight:600;font-size:14px}
+input[type=text],input[type=date],input[type=time],input[type=number],input:not([type]),textarea{font:400 16px Figtree,sans-serif;color:var(--ink);background:var(--pill);border:1.5px solid var(--line);border-radius:12px;padding:12px;width:100%;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,.chips input:focus-visible+span,.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--gd);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;padding:10px 15px;border-radius:99px;border:1.5px solid var(--line);background:var(--pill);font-weight:600;min-height:44px;line-height:22px;transition:background .15s,color .15s}
+.chips input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.sep{height:1px;background:var(--line);margin:20px 0}
+.tw{overflow-x:auto;margin:0 -4px}
+table{border-collapse:collapse;min-width:560px;width:100%}
+th{font-size:13px;color:var(--mute);padding:4px}
+td{padding:3px}
+td:first-child{font-weight:600;font-size:14px;white-space:nowrap;padding-right:8px}
+td input{padding:8px 4px;min-height:42px;text-align:center;border-radius:8px}
+.body{display:grid;gap:14px}
+#bd{--m:url(data:image/png;base64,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);position:relative;width:100%;max-width:420px;margin:auto;aspect-ratio:400/538;background:var(--pill);border:1.5px solid var(--line);border-radius:16px;cursor:crosshair;touch-action:manipulation;overflow:hidden}
+#bd::before{content:"";position:absolute;inset:4%;background:var(--gd);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+#bd .lb{position:absolute;bottom:6px;transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--mute)}
+#bd .dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.35)}
+.les{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.les li{display:flex;align-items:center;gap:8px;background:var(--gl);padding:8px 10px;border-radius:10px;font-size:14px}
+.les li b{width:12px;height:12px;border-radius:50%;flex:none}
+.les button{margin-left:auto;border:0;background:none;color:var(--red);font:600 14px Figtree;cursor:pointer;padding:6px}
+.adj{display:grid;gap:8px}
+.adj div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#sum{width:100%;min-height:200px;font:13px/1.5 ui-monospace,monospace}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 14px 60px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step>.card{animation:none!important}}
+@media print{header,.hero,.row,.no{display:none}.step{min-height:0;padding:6px}.card{break-inside:avoid;border-color:#999}body{background:#fff;color:#000}}
+.top{flex-wrap:wrap}.top b{color:var(--on)}.top .r{display:flex;gap:8px;align-items:center;font-size:13px;flex-wrap:wrap}
+#net{font-weight:600;padding:2px 10px;border-radius:99px;background:var(--pill);color:var(--gd)}
+#net.off{background:#fff3cd;color:#7a4b00}
+#out{border:0;background:none;color:var(--on);font:600 13px Figtree,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
+#lg[hidden]{display:none}
+body.lock{overflow:hidden}
+.ok{background:var(--gl);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.ok pre{white-space:pre-wrap;word-break:break-all;font:12px/1.5 ui-monospace,monospace;margin:6px 0 0;max-height:220px;overflow:auto}
+.hl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.hl li{font-size:13px;background:var(--gl);border-radius:10px;padding:8px 10px;word-break:break-all}
+@media print{#lg{display:none}}
+#lg{position:fixed;inset:0;z-index:20;overflow:auto;display:grid;place-items:center;padding:24px 18px;background:radial-gradient(circle at 15% 0,rgba(111,168,220,.55),transparent 55%),radial-gradient(circle at 100% 100%,rgba(111,168,220,.3),transparent 50%),var(--bg);transition:opacity .4s}
+#lg.out{opacity:0}
+.lgw{width:100%;max-width:400px;display:grid;gap:20px}
+.brand{text-align:center}
+.logo{width:78px;height:78px;margin:0 auto 14px;border-radius:26px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;box-shadow:0 12px 30px rgba(10,40,80,.3);animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+.logo svg{width:46px;height:46px}
+.brand h1{font-size:28px;line-height:1.1;color:var(--gd);margin:0 0 6px;letter-spacing:-.02em}
+.brand p{margin:0;color:var(--mute)}
+.lgc{display:grid;gap:14px;padding:20px;box-shadow:0 14px 40px rgba(10,40,80,.15);animation:rise .6s .12s both}
+.av{display:flex;align-items:center;gap:12px;background:var(--gl);border-radius:14px;padding:10px 12px;line-height:1.3}
+.av b{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--onacc)}
+.av small{color:var(--mute)}
+.ic{position:relative;display:block}
+.ic svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--mute)}
+.ic input{padding-left:44px}
+#eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--gd);font:600 13px Figtree,sans-serif;padding:8px;cursor:pointer}
+#lp{padding-right:56px}
+.lgb{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;min-height:50px}
+.sp{display:none;width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.ld .sp{display:block}.lgb:disabled{opacity:.85;cursor:progress}
+.lok{display:none;text-align:center;justify-items:center;gap:6px;color:var(--gd)}
+.lok h2{margin:0;font-size:24px}.lok p{margin:0;color:var(--mute)}
+.ck{stroke-dasharray:34;stroke-dashoffset:34;animation:chk .5s .1s forwards}
+#lg.ok .brand,#lg.ok .lgc{display:none}#lg.ok .lok{display:grid;animation:pop .5s both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes chk{to{stroke-dashoffset:0}}
+.tg{position:relative;flex:none;width:58px;height:30px;border-radius:99px;border:1.5px solid var(--gd);background:var(--pill);cursor:pointer;padding:0;transition:background-color .4s}
+.tg .k{position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;transition:transform .45s cubic-bezier(.5,1.7,.4,1),background-color .4s}
+:root[data-theme="dark"] .tg .k{transform:translateX(28px)}
+.tg svg{position:absolute;width:15px;height:15px;transition:transform .5s,opacity .3s}
+.tg .mo{opacity:0;transform:rotate(-90deg) scale(.4)}
+:root[data-theme="dark"] .tg .su{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-theme="dark"] .tg .mo{opacity:1;transform:none}
+#lg>.tg{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px}
+.mini{border:0;border-radius:99px;padding:6px 13px;background:var(--acc);color:var(--onacc);font:600 13px Figtree,sans-serif;cursor:pointer}
+#md{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:18px}
+#md[hidden]{display:none}#md .card{max-width:360px;width:100%}#md p{margin:0 0 14px;font-weight:600}
+body,header,.card,input,textarea,.chips span,nav a,#bd,.les li,.ok{transition:background-color .35s,color .35s,border-color .35s}
+@media(prefers-reduced-motion:reduce){.logo,.lgc,.ck,.sp,.tg .k,.tg svg{animation-duration:.01s!important;transition-duration:.01s!important}}
+.gt{min-width:0}.gt th{text-align:left;font-size:14px;padding-right:8px;white-space:nowrap}.gt td{padding:3px}#vt input[type=time]{min-width:104px}#vt input{min-width:70px}#gt{font-weight:800;font-size:18px;color:var(--gd)}
+[hidden]{display:none!important}.err{color:var(--red);font-size:14px;font-weight:600}.err:empty{display:none}.lnk{border:0;background:none;color:var(--gd);font:600 14px Figtree,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
+
+.record-list{display:grid;gap:10px}.record-item{border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--pill)}.record-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.record-title{font-weight:800}.record-meta{font-size:13px;color:var(--mute);margin-top:4px}.record-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.record-actions button{font:600 13px Figtree,sans-serif;border:1px solid var(--gd);border-radius:9px;padding:7px 10px;background:var(--card);color:var(--gd);cursor:pointer}.status{font-size:12px;font-weight:800;border-radius:99px;padding:4px 9px;background:var(--gl);color:var(--gd)}.status.synced{background:#dff3e5;color:#176b36}.status.error{background:#fde8e7;color:#a21e18}.record-empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b3a66">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body class="lock">
+<div id="lg"><button class="tg" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><span class="k"><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button><div class="lgw">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v32M8 24h32" opacity=".3"/><path d="M4 26h10l4-10 6 20 4-10h16"/></svg></div>
+    <h1>Notas de atención prehospitalaria</h1><p>Registra cada atención, con o sin internet.</p></div>
+  <div class="lgc card">
+    <h2 id="lh" style="margin:0">Iniciar sesión</h2>
+    <label class="f" id="lreg" hidden>Nombre completo<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/><circle cx="12" cy="7" r="4"/></svg><input id="ln" autocomplete="name"></span></label>
+    <label class="f">Usuario<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></span></label>
+    <label class="f">Contraseña<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="lp" type="password" autocomplete="current-password"><button type="button" id="eye">Ver</button></span></label>
+    <div class="err" id="le" role="alert"></div>
+    <button class="btn lgb" type="button" id="lgb"><span class="sp"></span><span id="lgt">Ingresar</span></button>
+    <button class="lnk" type="button" id="lsw">Crear cuenta nueva</button>
+    <p class="hint" style="margin:0">Las cuentas se guardan solo en este dispositivo.</p>
+  </div>
+  <div class="lok"><svg viewBox="0 0 52 52" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="22" opacity=".35"/><path class="ck" d="M15 27l8 8 14-17"/></svg><h2 id="lkn">Hola</h2><p>Preparando tu registro…</p></div>
+</div></div>
+<div id="md" hidden><div class="card"><p id="mt"></p><div class="row"><button class="btn" id="my" type="button">Sí, continuar</button><button class="btn o" id="mn" type="button">Cancelar</button></div></div></div>
+<header>
+  <div class="top"><b>Atención prehospitalaria</b><div class="r"><small id="st">0 campos</small><button class="tg" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><span class="k"><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button><span id="net">En línea</span><button class="mini" id="nwh" type="button">+ Nuevo</button><small id="un"></small><button id="out" type="button">Salir</button></div></div>
+  <nav id="nav">
+    <a href="#s1">Datos</a><a href="#s2">Signos</a><a href="#s3">Historial</a><a href="#s4">Glasgow</a><a href="#s5">Cuerpo</a><a href="#s7">Registros</a><a href="#s6">Enviar</a>
+  </nav>
+  <div class="ecg" aria-hidden="true">
+    <svg viewBox="0 0 100 16" preserveAspectRatio="none">
+      <path vector-effect="non-scaling-stroke" d="M0 8H8l1.5-6 2 12 1.5-6H28l1.5-6 2 12 1.5-6H48l1.5-6 2 12 1.5-6H68l1.5-6 2 12 1.5-6H88l1.5-6 2 12 1.5-6H100"/>
+    </svg>
+    <div class="cover" id="cv"></div>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Notas de atención prehospitalaria</h1>
+  <p>Llena cada paso mientras bajas. Todo se guarda solo en este dispositivo.</p>
+  <a class="btn" href="#s1">Empezar registro</a>
+</div>
+
+<section class="step" id="s1"><div class="card">
+  <h2><i>1</i>Datos</h2><p class="hint">Fecha, paciente y tipo de urgencia.</p>
+  <div class="grid">
+    <label class="f">Registro N°<input data-k="num" value="0001" inputmode="numeric"></label>
+    <label class="f">Fecha<input type="date" data-k="fecha"></label>
+    <label class="f">Hora<input type="time" data-k="hora"></label>
+    <label class="f w">Nombre del paciente<input data-k="nombre" autocomplete="off"></label>
+    <label class="f">Edad<input type="number" inputmode="numeric" data-k="edad" min="0"></label>
+    <label class="f">Peso (kg)<input type="number" inputmode="decimal" data-k="peso" min="0"></label>
+  </div>
+  <div class="row no" style="margin:6px 0 14px"><button class="btn o" type="button" id="now">Poner fecha y hora actual</button></div>
+  <div class="f"><span class="l">Sexo</span><div class="chips" data-g="sexo" data-o="Masculino|Femenino|Otro"></div></div>
+  <div class="f" style="margin-top:12px"><span class="l">Tipo de sangre</span><div class="chips" data-g="sang" data-o="A+|A-|B+|B-|AB+|AB-|O+|O-"></div></div>
+  <div class="f" style="margin-top:12px"><span class="l">Tipo de urgencia</span><div class="chips" data-g="urg" data-o="Médica|Trauma"></div></div>
+  <div class="f" style="margin-top:12px"><span class="l">Triage</span><div class="chips" data-g="triage" data-o="Rojo|Amarillo|Verde|Negro"></div></div>
+</div></section>
+
+<section class="step" id="s2"><div class="card">
+  <h2><i>2</i>Signos vitales</h2><p class="hint">Anota la hora y los valores de cada toma.</p>
+  <div class="tw"><table id="vt"></table></div>
+</div></section>
+
+<section class="step" id="s3"><div class="card">
+  <h2><i>3</i>Historial</h2><p class="hint">Antecedentes del paciente y qué pasó.</p>
+  <div class="grid">
+    <label class="f w">Alergias<input data-k="alerg" autocomplete="off"></label>
+    <label class="f w">Medicamentos (Meds)<input data-k="meds" autocomplete="off"></label>
+    <label class="f w">Patologías<input data-k="pat" autocomplete="off"></label>
+    <label class="f w">Alimento (última ingesta)<input data-k="alim" autocomplete="off"></label>
+    <label class="f w">Evento<textarea data-k="evento"></textarea></label>
+  </div>
+</div></section>
+
+<section class="step" id="s4"><div class="card">
+  <h2><i>4</i>Escala de Glasgow</h2><p class="hint">Elige una opción en cada respuesta; el total se suma solo.</p>
+  <div class="f"><span class="l">Respuesta verbal</span><div class="chips" data-g="gv" data-o="Orientado (5)|Confuso (4)|Palabras inapropiadas (3)|Ruidos incomprensibles (2)|Sin respuesta (1)"></div></div>
+  <div class="f" style="margin-top:14px"><span class="l">Respuesta ocular</span><div class="chips" data-g="go" data-o="Espontánea (4)|Orden verbal (3)|Dolor (2)|Sin respuesta (1)"></div></div>
+  <div class="f" style="margin-top:14px"><span class="l">Respuesta motora</span><div class="chips" data-g="gm" data-o="Obedece (6)|Ubica el dolor (5)|Aleja del dolor (4)|Decorticación (3)|Decerebración (2)|Sin respuesta (1)"></div></div>
+  <div class="ok" id="gt">Total Glasgow: 0 / 15</div>
+  <div class="row no"><button class="btn o" type="button" id="gk">Guardar medición</button></div>
+  <div class="tw" style="margin-top:10px"><table class="gt">
+    <tr><th>Hora</th><td><input type="time" data-k="gh_0" aria-label="Hora medición 1"></td><td><input type="time" data-k="gh_1" aria-label="Hora medición 2"></td><td><input type="time" data-k="gh_2" aria-label="Hora medición 3"></td><td><input type="time" data-k="gh_3" aria-label="Hora medición 4"></td></tr>
+    <tr><th>Puntos</th><td><input type="number" inputmode="numeric" min="3" max="15" data-k="gp_0" aria-label="Puntos medición 1"></td><td><input type="number" inputmode="numeric" min="3" max="15" data-k="gp_1" aria-label="Puntos medición 2"></td><td><input type="number" inputmode="numeric" min="3" max="15" data-k="gp_2" aria-label="Puntos medición 3"></td><td><input type="number" inputmode="numeric" min="3" max="15" data-k="gp_3" aria-label="Puntos medición 4"></td></tr>
+  </table></div>
+</div></section>
+
+
+
+
+
+<section class="step" id="s5"><div class="card">
+  <h2><i>5</i>Cuerpo humano</h2><p class="hint">Elige el tipo y toca el cuerpo donde está la lesión.</p>
+  <div class="body">
+    <div class="chips" data-g="ltipo" id="lt" data-o="Contusión|Herida|Quemadura|Fractura|Esguince"></div>
+    <div id="bd" role="img" aria-label="Diagrama del cuerpo, frente y espalda"><span class="lb" style="left:25%">Frente</span><span class="lb" style="left:75%">Espalda</span></div>
+    <ul class="les" id="ll"></ul>
+  </div>
+  
+</div></section>
+
+
+
+<section class="step" id="s6"><div class="card">
+  <h2><i>6</i>Finalizar y enviar</h2><p class="hint">Con internet se envía al servidor. Sin internet se guarda un archivo en tu dispositivo.</p>
+  <textarea id="sum" readonly></textarea>
+  <label class="f no" style="flex-direction:row;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" id="sim" style="width:auto;min-height:0"> Simular que no hay conexión</label>
+  <div class="row no">
+    <button class="btn" type="button" id="fin">Finalizar registro</button>
+    <button class="btn o" type="button" id="up">Actualizar resumen</button>
+    <button class="btn o" type="button" id="pr">Imprimir</button>
+  </div>
+  <div class="ok" id="nx" hidden></div>
+  <div class="row no"><button class="btn" type="button" id="nw">Nuevo registro</button><button class="btn o" type="button" id="cl">Borrar todo</button></div>
+  <div class="l" style="margin-top:18px">Envíos de esta sesión</div>
+  <ul class="hl" id="hl"><li>Aún no hay envíos.</li></ul>
+</div></section>
+
+<section class="step" id="s7"><div class="card">
+  <h2><i>7</i>Registros guardados en este teléfono</h2>
+  <p class="hint">Consulta las atenciones guardadas localmente, revisa su estado y descarga una copia individual. Los registros permanecen aquí aunque todavía no exista el servidor.</p>
+  <div class="row no" style="margin-bottom:12px"><button class="btn o" id="refreshRecords" type="button">Actualizar lista</button><button class="btn o" id="exportAll" type="button">Exportar concentrado JSON</button><button class="btn" id="syncAll" type="button">Intentar subir pendientes</button></div>
+  <label class="f">Buscar por folio, paciente o estado<input id="recordSearch" type="text" placeholder="Escribe para filtrar..."></label>
+  <div class="ok" id="recordSummary" style="margin:12px 0"></div>
+  <div id="recordList" class="record-list"><p class="hint">Cargando registros locales…</p></div>
+  <div class="sep"></div>
+  <h3 style="margin:0 0 8px">Configuración de API (para versión 2)</h3>
+  <p class="hint">Por ahora no hay endpoint activo. Cuando exista, coloca aquí la URL de recepción para probar la conexión y enviar los registros pendientes. No se enviará nada mientras este campo esté vacío.</p>
+  <label class="f">Endpoint HTTPS<input id="endpointUrl" type="url" inputmode="url" placeholder="https://servidor.example/api/atenciones"></label>
+  <div class="row no" style="margin-top:10px"><button class="btn o" id="saveEndpoint" type="button">Guardar endpoint</button><button class="btn o" id="testEndpoint" type="button">Probar conexión</button></div>
+  <p class="hint" id="apiStatus" role="status">API no configurada. Los registros se conservarán localmente.</p>
+</div></section>
+<footer>Registro de apoyo. Revisa los datos antes de entregarlos. La información se almacena en este navegador y dispositivo.</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DB_NAME='prehospitalaria_local',DB_VERSION=1;
+let db;
+const openDB=()=>new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('records')){const st=d.createObjectStore('records',{keyPath:'id'});st.createIndex('userId','userId',{unique:false});st.createIndex('syncStatus','syncStatus',{unique:false});st.createIndex('createdAt','createdAt',{unique:false})}if(!d.objectStoreNames.contains('drafts'))d.createObjectStore('drafts',{keyPath:'userId'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+const store=(name,mode='readonly')=>db.transaction(name,mode).objectStore(name);
+const idbGet=(name,key)=>new Promise((res,rej)=>{const r=store(name).get(key);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const idbPut=(name,value)=>new Promise((res,rej)=>{const tx=db.transaction(name,'readwrite');tx.objectStore(name).put(value);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error)});
+const idbAll=name=>new Promise((res,rej)=>{const r=store(name).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)});
+const idbDelete=(name,key)=>new Promise((res,rej)=>{const tx=db.transaction(name,'readwrite');tx.objectStore(name).delete(key);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error)});
+let S={},L=[],accMem=null,uMem=null,modo='login',done=false,Q=[],H=[];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pad=n=>String(n).padStart(2,'0');
+const slug=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toUpperCase();
+const U=()=>uMem||(()=>{try{return JSON.parse(localStorage.getItem('pre_s')||'null')}catch(e){return null}})();
+const userId=()=>U()?.usuario||'anonimo';
+const stat=()=>{const n=Object.values(S).filter(v=>Array.isArray(v)?v.length:String(v||'').trim()).length;$('#st').textContent=n+(n==1?' campo':' campos')};
+const saveDraft=async()=>{try{await idbPut('drafts',{userId:userId(),data:JSON.parse(JSON.stringify(S)),updatedAt:new Date().toISOString()})}catch(e){console.error('No se pudo guardar el borrador',e);$('#nx').hidden=false;$('#nx').textContent='Error al guardar localmente. No cierres la página; exporta el registro.'}stat()};
+const save=()=>{saveDraft()};
+// chips
+const mk=(g,o,m)=>o.split('|').map(x=>`<label><input type="${m?'checkbox':'radio'}" name="${g}" value="${x}"><span>${x}</span></label>`).join('');
+$$('.chips').forEach(c=>c.innerHTML=mk(c.dataset.g,c.dataset.o,c.dataset.m));
+// signos vitales
+const SVC=['Hora','F.C.','F.R.','T.A.','Temp.','SpO₂'],SVH=['Hora','F.C. lpm','F.R. rpm','T.A. mmHg','Temp. °C','SpO₂ %'];
+$('#vt').innerHTML='<tr>'+SVH.map(c=>`<th>${c}</th>`).join('')+'</tr>'+[0,1,2,3].map(r=>'<tr>'+SVH.map((c,j)=>`<td><input ${j?'inputmode="decimal"':'type="time"'} data-k="sv_${r}_${j}" aria-label="${c}, toma ${r+1}"></td>`).join('')+'</tr>').join('');
+const restore=()=>{$$('[data-k]').forEach(e=>{if(S[e.dataset.k]!=null)e.value=S[e.dataset.k]});$$('.chips input').forEach(i=>{i.checked=(S[i.name]||[]).includes(i.value)})};
+addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;done=false;save()}if(e.target.id==='recordSearch')renderRecords()});
+addEventListener('change',e=>{const t=e.target;if(t.closest('.chips')){S[t.name]=$$(`input[name="${t.name}"]:checked`).map(x=>x.value);done=false;save()}if(e.target.name&&/^g[vom]$/.test(e.target.name))gtU()});
+$('#now').onclick=()=>{const d=new Date();S.fecha=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;S.hora=pad(d.getHours())+':'+pad(d.getMinutes());restore();save()};
+// lesiones
+const C={'Contusión':'#7c5cd6','Herida':'#d64545','Quemadura':'#e8892b','Fractura':'#1f6fd1','Esguince':'#0f9d8a'};
+const draw=()=>{S.les=L;const b=$('#bd');b.querySelectorAll('.dot').forEach(d=>d.remove());L.forEach(l=>{const d=document.createElement('i');d.className='dot';d.style.cssText=`left:${l.x}%;top:${l.y}%;background:${C[l.t]}`;b.appendChild(d)});$('#ll').innerHTML=L.map((l,i)=>`<li><b style="background:${C[l.t]}"></b>${l.t} · ${l.x<50?'frente':'espalda'}<button type="button" data-i="${i}">Quitar</button></li>`).join('')||'<li>Aún no hay lesiones marcadas.</li>'};
+$('#bd').addEventListener('click',e=>{const t=(S.ltipo||[])[0];if(!t){$('#lt').scrollIntoView({block:'center'});return}const r=$('#bd').getBoundingClientRect();L.push({t,x:+((e.clientX-r.left)/r.width*100).toFixed(1),y:+((e.clientY-r.top)/r.height*100).toFixed(1)});draw();save()});
+$('#ll').addEventListener('click',e=>{const i=e.target.dataset.i;if(i!=null){L.splice(+i,1);draw();save()}});
+// glasgow
+const pts=g=>{const m=((S[g]||[])[0]||'').match(/\((\d)\)/);return m?+m[1]:0};
+const gtot=()=>pts('gv')+pts('go')+pts('gm');
+const gtU=()=>{const n=['gv','go','gm'].filter(g=>pts(g)).length;$('#gt').textContent='Total Glasgow: '+(n===3?gtot():gtot()+' (faltan respuestas)')+(n===3?' / 15':'')};
+$('#gk').onclick=()=>{if(!gtot())return;let i=0;while(i<4&&S['gp_'+i])i++;if(i>=4)return;const d=new Date();S['gh_'+i]=pad(d.getHours())+':'+pad(d.getMinutes());S['gp_'+i]=String(gtot());restore();save()};
+// resumen clínico
+const sum=()=>{const out=[],lab={};$$('label.f').forEach(f=>{const i=f.querySelector('[data-k]');if(i)lab[i.dataset.k]=f.childNodes[0].textContent.trim()});$$('.chips').forEach(c=>{const f=c.closest('.f'),l=f&&f.querySelector('.l');lab[c.dataset.g]=l?l.textContent:c.dataset.g});const has=v=>Array.isArray(v)?v.length:String(v||'').trim();const val=v=>Array.isArray(v)?v.join(', '):v;const put=k=>{if(has(S[k]))out.push(`${lab[k]||k}: ${val(S[k])}`)};['num','fecha','hora','nombre','edad','peso','sexo','sang','urg','triage'].forEach(put);for(let r=0;r<4;r++){const c=SVC.map((n,j)=>S[`sv_${r}_${j}`]?`${n} ${S[`sv_${r}_${j}`]}`:'').filter(Boolean);if(c.length)out.push(`Signos vitales ${r+1}: `+c.join(' · '))}['alerg','meds','pat','alim','evento'].forEach(put);['gv','go','gm'].forEach(put);if(gtot())out.push('Glasgow total: '+gtot());for(let i=0;i<4;i++)if(S['gp_'+i]||S['gh_'+i])out.push(`Glasgow medición ${i+1}: ${S['gh_'+i]||'--:--'} · ${S['gp_'+i]||'-'} puntos`);if(L.length)out.push('Lesiones: '+L.map(l=>`${l.t} (${l.x<50?'frente':'espalda'})`).join(', '));const tx=out.join('\n')||'Aún no hay datos.';$('#sum').value=tx;gtU();return tx};
+$('#up').onclick=sum;$('#pr').onclick=()=>{sum();try{print()}catch(e){}};
+const limpiar=async n=>{S={num:n||'0001'};L=[];$$('[data-k]').forEach(e=>e.value='');$$('.chips input').forEach(i=>i.checked=false);$('[data-k=num]').value=S.num;draw();sum();await saveDraft();stat()};
+// navegación
+let cur='';const nv=$('#nav');const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting||x.target.id===cur)return;cur=x.target.id;$$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);if(on)nv.scrollTo({left:a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2,behavior:'auto'})})}),{rootMargin:'-35% 0px -55% 0px'});
+$$('nav a,.hero .btn').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}}));$$('.step').forEach(s=>io.observe(s));
+if(!CSS.supports('animation-timeline','scroll()')){const cv=$('#cv');let q=0;addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const h=document.documentElement;cv.style.transform='scaleX('+(1-scrollY/Math.max(1,h.scrollHeight-innerHeight))+')'})},{passive:true})}
+// tema
+const setTh=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('pre_th',t)}catch(e){}$$('.tg').forEach(x=>x.setAttribute('aria-checked',t==='dark'))};$$('.tg').forEach(x=>x.onclick=()=>setTh(document.documentElement.dataset.theme==='dark'?'light':'dark'));setTh(document.documentElement.dataset.theme||'light');
+// cuentas locales (compatibles con la versión anterior)
+const getA=()=>{if(accMem)return accMem;try{return JSON.parse(localStorage.getItem('pre_acc')||'[]')}catch(e){return[]}};const setA=a=>{accMem=a;try{localStorage.setItem('pre_acc',JSON.stringify(a))}catch(e){}};
+const hx=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))>>>0;return'x'+h}};
+const setModo=m=>{modo=m;const r=m==='reg';$('#lreg').hidden=!r;$('#lh').textContent=r?'Crea tu cuenta':'Iniciar sesión';$('#lgt').textContent=r?'Crear cuenta':'Ingresar';$('#lsw').textContent=r?'Ya tengo cuenta':'Crear cuenta nueva';$('#lp').autocomplete=r?'new-password':'current-password';$('#le').textContent=''};
+const showU=()=>{const u=U(),lg=$('#lg');lg.classList.remove('out','ok');lg.hidden=!!u;document.body.classList.toggle('lock',!u);$('#un').textContent=u?u.nombre:'';$('#out').hidden=!u;const lb=$('#lgb');lb.disabled=false;lb.classList.remove('ld');if(!u){$('#lu').value='';$('#lp').value='';$('#ln').value='';setModo(getA().length?'login':'reg')}};
+const entrar=async()=>{const lb=$('#lgb');if(lb.disabled)return;const us=$('#lu').value.trim().toLowerCase(),pw=$('#lp').value,nm=$('#ln').value.trim(),er=$('#le');er.textContent='';const fail=m=>{er.textContent=m;lb.disabled=false;lb.classList.remove('ld');$('#lgt').textContent=modo==='reg'?'Crear cuenta':'Ingresar'};if(modo==='reg'&&!nm)return fail('Escribe tu nombre completo.');if(!us||!pw)return fail('Escribe tu usuario y contraseña.');if(modo==='reg'&&pw.length<6)return fail('La contraseña debe tener al menos 6 caracteres.');lb.disabled=true;lb.classList.add('ld');$('#lgt').textContent='Verificando…';const A=getA();let c;if(modo==='reg'){if(A.some(a=>a.usuario===us))return fail('Ese usuario ya existe.');const salt=Math.random().toString(36).slice(2);c={nombre:nm,usuario:us,salt,hash:await hx(salt+pw)};setA([...A,c])}else{c=A.find(a=>a.usuario===us);if(!c||c.hash!==await hx(c.salt+pw))return fail('Usuario o contraseña incorrectos.')}await wait(250);uMem={nombre:c.nombre,usuario:c.usuario};try{localStorage.setItem('pre_s',JSON.stringify(uMem))}catch(e){}$('#lkn').textContent='Hola, '+c.nombre;$('#lg').classList.add('ok');await loadUserDraft();await renderRecords();setTimeout(()=>{$('#lg').classList.add('out');setTimeout(showU,420)},600)};
+$('#lgb').onclick=entrar;$$('#lu,#lp,#ln').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')entrar()}));$('#lsw').onclick=()=>setModo(modo==='reg'?'login':'reg');$('#eye').onclick=()=>{const p=$('#lp'),v=p.type==='password';p.type=v?'text':'password';$('#eye').textContent=v?'Ocultar':'Ver'};$('#out').onclick=()=>{uMem=null;try{localStorage.removeItem('pre_s')}catch(e){}showU()};
+const loadUserDraft=async()=>{const d=await idbGet('drafts',userId());S=d?.data||{num:'0001'};L=Array.isArray(S.les)?S.les:[];restore();draw();sum();stat()};
+// archivo local descargable: IndexedDB es el almacenamiento primario; el usuario puede exportar un archivo real.
+const downloadBlob=(name,blob)=>{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)};
+const downloadJSON=(rec)=>downloadBlob(`${rec.id}.json`,new Blob([JSON.stringify(rec,null,2)],{type:'application/json'}));
+const nombreArchivo=(S,u)=>{const d=new Date(),f=(S.fecha||`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`).replace(/-/g,''),h=(S.hora||pad(d.getHours())+':'+pad(d.getMinutes())).replace(':','');return `ATN-${slug(S.num)||'0001'}_${f}_${h}_${slug(u.usuario)}.json`};
+const makeRecord=()=>{const u=U(),now=new Date().toISOString(),data=JSON.parse(JSON.stringify(S));const id=(crypto.randomUUID?crypto.randomUUID():`atn-${Date.now()}-${Math.random().toString(16).slice(2)}`);return{id,clientRecordId:id,archivo:nombreArchivo(data,u),userId:u.usuario,usuario:u.usuario,registradoPor:u.nombre,createdAt:now,updatedAt:now,fecha:data.fecha||now.slice(0,10),datos:data,resumen:sum(),syncStatus:'pending',syncAttempts:0,lastSyncAt:null,serverId:null,lastError:null,schemaVersion:1}};
+const currentEndpoint=()=>{try{return localStorage.getItem('pre_endpoint')||''}catch(e){return''}};
+const endpointValid=()=>{const value=$('#endpointUrl').value.trim();try{const u=new URL(value);return u.protocol==='https:'&&u.hostname}catch(e){return false}};
+const apiStatus=(msg)=>$('#apiStatus').textContent=msg;
+const syncRecord=async rec=>{const endpoint=currentEndpoint();if(!endpoint)throw new Error('API no configurada');if(!navigator.onLine)throw new Error('Sin conexión a internet');const sending={...rec,syncStatus:'sending',lastError:null,updatedAt:new Date().toISOString()};await idbPut('records',sending);try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':rec.clientRecordId},body:JSON.stringify({clientRecordId:rec.clientRecordId,schemaVersion:rec.schemaVersion,usuario:rec.usuario,registradoPor:rec.registradoPor,fecha:rec.fecha,createdAt:rec.createdAt,datos:rec.datos})});const body=await response.text();if(!response.ok)throw new Error(`HTTP ${response.status}: ${body.slice(0,240)}`);let parsed={};try{parsed=body?JSON.parse(body):{}}catch(e){}const synced={...sending,syncStatus:'synced',serverId:parsed.id||parsed.serverId||null,lastSyncAt:new Date().toISOString(),syncAttempts:(rec.syncAttempts||0)+1,lastError:null,serverResponse:parsed};await idbPut('records',synced);return synced}catch(err){const failed={...rec,syncStatus:'error',syncAttempts:(rec.syncAttempts||0)+1,lastError:String(err.message||err),updatedAt:new Date().toISOString()};await idbPut('records',failed);throw err}};
+const syncAll=async()=>{const endpoint=currentEndpoint();if(!endpoint){apiStatus('API no configurada. Todos los registros permanecen guardados localmente.');return}if(!navigator.onLine){apiStatus('El teléfono indica que no hay conexión. Los registros permanecen pendientes.');return}const all=(await idbAll('records')).filter(r=>r.userId===userId()&&r.syncStatus!=='synced');let ok=0,fail=0;for(const rec of all){try{await syncRecord(rec);ok++}catch(e){fail++;console.warn('Error de sincronización',rec.id,e)}}apiStatus(`Sincronización terminada: ${ok} enviado(s), ${fail} con error. Los errores siguen guardados para reintento.`);await renderRecords()};
+const renderRecords=async()=>{const all=(await idbAll('records')).filter(r=>r.userId===userId()).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));const q=($('#recordSearch').value||'').trim().toLowerCase();const filtered=all.filter(r=>[r.id,r.archivo,r.datos?.nombre,r.syncStatus,r.fecha].join(' ').toLowerCase().includes(q));const pending=all.filter(r=>r.syncStatus!=='synced').length,synced=all.length-pending;$('#recordSummary').textContent=`${all.length} registro(s) local(es) · ${pending} pendiente(s) · ${synced} sincronizado(s)`;const root=$('#recordList');root.innerHTML='';if(!filtered.length){root.innerHTML='<div class="record-empty">No hay registros que coincidan con la búsqueda.</div>';return}for(const r of filtered){const el=document.createElement('article');el.className='record-item';const title=document.createElement('div');title.className='record-head';const info=document.createElement('div');const name=document.createElement('div');name.className='record-title';name.textContent=`${r.archivo} · ${r.datos?.nombre||'Paciente sin nombre'}`;const meta=document.createElement('div');meta.className='record-meta';meta.textContent=`Fecha: ${r.fecha} · Capturó: ${r.registradoPor} · Guardado: ${new Date(r.createdAt).toLocaleString()}`;info.append(name,meta);const badge=document.createElement('span');badge.className='status '+(r.syncStatus==='synced'?'synced':r.syncStatus==='error'?'error':'');badge.textContent=r.syncStatus==='synced'?'Sincronizado':r.syncStatus==='error'?'Error · pendiente':'Pendiente';title.append(info,badge);const actions=document.createElement('div');actions.className='record-actions';const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b};actions.append(btn('Descargar JSON',()=>downloadJSON(r)),btn('Ver resumen',()=>{const w=window.open('','_blank');if(w){w.document.write('<meta charset="utf-8"><title>Resumen de atención</title><pre style="white-space:pre-wrap;font:15px system-ui;padding:20px"></pre>');w.document.querySelector('pre').textContent=r.resumen;w.document.close()}}));if(r.syncStatus!=='synced')actions.append(btn('Subir este registro',async()=>{try{await syncRecord(r);apiStatus('Registro enviado correctamente.');await renderRecords()}catch(e){apiStatus('No se pudo enviar: '+e.message+' · El registro sigue guardado.');await renderRecords()}}));el.append(title,actions);if(r.lastError){const er=document.createElement('div');er.className='record-meta';er.textContent='Último error: '+r.lastError;el.append(er)}root.append(el)}};
+$('#refreshRecords').onclick=renderRecords;$('#syncAll').onclick=syncAll;$('#exportAll').onclick=async()=>{const all=(await idbAll('records')).filter(r=>r.userId===userId());downloadBlob(`concentrado-atenciones-${userId()}-${new Date().toISOString().slice(0,10)}.json`,new Blob([JSON.stringify({exportedAt:new Date().toISOString(),count:all.length,records:all},null,2)],{type:'application/json'}))};
+$('#saveEndpoint').onclick=()=>{if(!endpointValid()){apiStatus('Escribe una URL HTTPS válida.');return}localStorage.setItem('pre_endpoint',$('#endpointUrl').value.trim());apiStatus('Endpoint guardado. Aún no se ha enviado ningún registro.')};
+$('#testEndpoint').onclick=async()=>{if(!endpointValid()){apiStatus('Escribe una URL HTTPS válida.');return}const url=$('#endpointUrl').value.trim();try{const r=await fetch(url,{method:'OPTIONS'});apiStatus(`El servidor respondió HTTP ${r.status} a OPTIONS. Esto confirma respuesta de red, pero aún falta validar el contrato POST.`)}catch(e){apiStatus('No se pudo conectar: '+e.message+'. Revisa URL, CORS, HTTPS y disponibilidad del servidor.')}};
+// historial visible en la sesión
+const logH=(fn,est)=>{H.unshift(`${pad(new Date().getHours())}:${pad(new Date().getMinutes())} · ${fn} · ${est}`);$('#hl').innerHTML=H.slice(0,8).map(x=>'<li></li>').join('');$$('#hl li').forEach((li,i)=>li.textContent=H[i])};
+const ask=m=>new Promise(r=>{$('#mt').textContent=m;const d=$('#md');d.hidden=false;const c=v=>{d.hidden=true;$('#my').onclick=$('#mn').onclick=null;r(v)};$('#my').onclick=()=>c(true);$('#mn').onclick=()=>c(false)});
+const nuevo=async()=>{const n=Object.keys(S).filter(k=>k!=='num'&&k!=='ltipo'&&(Array.isArray(S[k])?S[k].length:String(S[k]||'').trim())).length;if(n&&!done&&!(await ask('Hay datos sin finalizar. ¿Empezar un registro nuevo y borrarlos?')))return;await limpiar(String((+S.num||1)+1).padStart(4,'0'));$('#nx').hidden=true;done=false;scrollTo({top:0})};$('#nw').onclick=$('#nwh').onclick=nuevo;$('#cl').onclick=async()=>{if(await ask('¿Borrar todos los datos de esta atención?'))await limpiar()};
+$('#fin').onclick=async()=>{const u=U();if(!u)return;sum();const rec=makeRecord();$('#fin').disabled=true;try{await idbPut('records',rec);done=true;logH(rec.archivo,'Guardado localmente · pendiente');$('#nx').hidden=false;$('#nx').textContent='Registro guardado en este teléfono. Ya aparece en “Registros guardados”.';$('#nw').hidden=false;await renderRecords();if(currentEndpoint()&&navigator.onLine&&!$('#sim').checked){try{await syncRecord(rec);$('#nx').textContent='Registro guardado y sincronizado con el servidor.';logH(rec.archivo,'Sincronizado')}catch(e){$('#nx').textContent='Registro guardado localmente. No se pudo subir: '+e.message+'. Se conserva para reintento.'}}else{$('#nx').textContent='Registro guardado localmente. Se subirá cuando configures el endpoint y haya conexión.'}}catch(e){$('#nx').hidden=false;$('#nx').textContent='No se pudo guardar en el almacenamiento local: '+e.message+'. No cierres la página; intenta exportar el resumen.'}finally{$('#fin').disabled=false;await renderRecords()}};
+const online=()=>navigator.onLine&&!$('#sim').checked;const net=()=>{const o=online();$('#net').textContent=o?'En línea':'Sin conexión';$('#net').classList.toggle('off',!o);if(o&&currentEndpoint())syncAll()};addEventListener('online',net);addEventListener('offline',net);$('#sim').onchange=net;addEventListener('pageshow',()=>{if(online()&&currentEndpoint())syncAll()});
+// Migración sin pérdida de la cola local de la versión anterior y del borrador compartido.
+const migrateLegacy=async()=>{try{const old=JSON.parse(localStorage.getItem('pre_q')||'[]');for(const item of old){const id=item.id||item.clientRecordId||`legacy-${Date.now()}-${Math.random().toString(16).slice(2)}`;const exists=await idbGet('records',id);if(!exists){await idbPut('records',{id,clientRecordId:id,archivo:item.archivo||`LEGACY-${id}.json`,userId:item.usuario||userId(),usuario:item.usuario||userId(),registradoPor:item.registradoPor||'',createdAt:item.fecha||new Date().toISOString(),updatedAt:new Date().toISOString(),fecha:item.fecha||'',datos:item.datos||{},resumen:'Registro migrado desde la cola anterior.',syncStatus:'pending',syncAttempts:0,lastSyncAt:null,serverId:null,lastError:null,schemaVersion:1,legacy:true})}}localStorage.removeItem('pre_q')}catch(e){console.warn('No se pudo migrar la cola antigua',e)}try{const oldDraft=JSON.parse(localStorage.getItem('pre')||'{}');let legacyOwner=userId();try{const oldSession=JSON.parse(localStorage.getItem('pre_s')||'null');if(oldSession?.usuario)legacyOwner=oldSession.usuario}catch(e){}if(Object.keys(oldDraft).length&&!await idbGet('drafts',legacyOwner))await idbPut('drafts',{userId:legacyOwner,data:oldDraft,updatedAt:new Date().toISOString()})}catch(e){}}
+const init=async()=>{try{db=await openDB();await migrateLegacy();const ep=currentEndpoint();$('#endpointUrl').value=ep;if(ep)apiStatus('Endpoint guardado. Pulsa “Probar conexión” antes de subir.');await loadUserDraft();await renderRecords();showU();net();stat();if(currentEndpoint()&&online())syncAll()}catch(e){console.error(e);alert('No fue posible iniciar el almacenamiento local. Usa un navegador actualizado con IndexedDB habilitado.')} };
+init();
+</script>
