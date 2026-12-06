@@ -15,9 +15,10 @@ La app no se descarga desde App Store ni Google Play, ni como APK o IPA. Es una 
 1. Abrir la app desde el icono y, la primera vez, con internet.
 2. Crear la cuenta local del operador (se guarda en el teléfono).
 3. Capturar la atención. Cada cambio se guarda como borrador.
-4. Al finalizar, el registro se guarda en el teléfono **antes** de cualquier envío. Aparece en *Registros guardados* con su estado.
-5. **Configuración de sincronización:** escribir la URL base del servidor, el token si lo pide el servidor, guardar y pulsar **Probar conexión**.
-6. **Enviar todos** o **Subir este registro**. Los pendientes también se envían al abrir la app o al recuperar la red.
+4. Al finalizar, el registro se guarda en el teléfono **antes** de cualquier envío. Después aparecen los botones **Crear nuevo registro** y **Ver registros guardados**.
+5. **Registros guardados:** cada registro es una tarjeta con sus datos principales y su estado. Desde ahí puedes descargar el JSON, ver el resumen o subir un registro pendiente.
+6. **Configuración de sincronización (avanzado):** dentro de *Registros guardados*, desplegar el bloque. Escribir la URL base del servidor, el token si lo pide el servidor, guardar y pulsar **Probar conexión**.
+7. **Enviar todos** o **Subir este registro**. Los pendientes también se envían al abrir la app o al recuperar la red.
 
 Estados: *Pendiente*, *Sincronizado*, *Error · pendiente* (con el motivo y reintento automático con espera creciente).
 
@@ -29,7 +30,7 @@ Estados: *Pendiente*, *Sincronizado*, *Error · pendiente* (con el motivo y rein
 
 ## Actualizar la app
 
-Cualquier cambio en los archivos exige subir `VERSION` en `sw.js` para que los teléfonos descarguen la nueva versión. Los registros no se borran al actualizar.
+Versión actual: `v3`. Cualquier cambio en los archivos exige subir `VERSION` en `sw.js` para que los teléfonos descarguen la nueva versión. Los registros no se borran al actualizar.
 
 ## Archivos
 

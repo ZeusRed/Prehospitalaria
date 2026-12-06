@@ -9,6 +9,14 @@ Documentación: [ARQUITECTURA.md](ARQUITECTURA.md) · [CONTRATO_API.md](CONTRATO
 
 > Prototipo para pruebas con **datos ficticios**. No usar con datos reales de pacientes sin controles institucionales.
 
+## Enlaces publicados
+
+- **App móvil (PWA, funciona offline):** https://zeusred.github.io/Prehospitalaria/
+- **Repositorio:** https://github.com/ZeusRed/Prehospitalaria (público, requisito de GitHub Pages en plan gratuito)
+- **API y dashboard:** pendientes de desplegar en Render con base en Neon o Supabase (ver [opciones comparadas](DEPLOY_NETLIFY_RENDER_SUPABASE.md#opciones-gratuitas-comparadas-revisado-en-diciembre-de-2026)).
+
+> Nota sobre la raíz del repositorio: `index.html`, `sw.js`, `manifest.webmanifest` e `icons/` son de la PWA anterior, conservados en el historial. **No forman parte de la app nueva**: GitHub Pages publica solo `AppMovil/`. Pueden eliminarse sin afectar la app.
+
 ## Ejecutar en local
 
 ### API y dashboard
@@ -50,10 +58,14 @@ Abrir `http://localhost:8080`. Para que la sincronización funcione desde ese or
 | **Hecho** | Sin conexión: la captura sigue y la sincronización se pospone | Chrome headless |
 | **Hecho** | 11 pruebas de integración de la API (contrato, idempotencia, 400/401/422, consultas autorizadas, exportación, CSV e inyección) | `dotnet test` con SQLite |
 | **Hecho** | Migración EF Core para PostgreSQL con `jsonb` y marcas de tiempo con zona | Generada y aplicada a PostgreSQL 17 |
-| **Hecho** | Dashboard: resumen con gráficas, login, listado, detalle, exportación y usuarios | `curl` contra PostgreSQL 17 |
+| **Hecho** | Dashboard: login, resumen con gráficas, listado, detalle y exportación | `curl` contra PostgreSQL 17 |
+| **Hecho** | App publicada en GitHub Pages; funciona offline desde la URL pública (Service Worker activo, recarga sin red) | Chrome headless contra https://zeusred.github.io/Prehospitalaria/ |
+| **Pendiente** | Gestión de usuarios (crear y desactivar): la página responde, pero no probé crear ni desactivar | Pendiente de prueba |
 | **Pendiente** | Probar en iPhone con Safari y Android con Chrome reales | Requiere dispositivos |
 | **Pendiente** | Imagen Docker de la API | No hay Docker en este entorno; el Dockerfile no se ha ejecutado |
-| **Pendiente** | Despliegue en Render, Supabase y GitHub Pages | Requiere tus cuentas; ver guía de despliegue |
+| **Hecho** | Mejoras de AppMovil v1.1: configuración plegable, botones tras finalizar, tarjetas de registros, fecha legible | Chrome headless (Playwright): flujo de alta, finalizar y consulta |
+| **Hecho** | Compilación Release de la API y 11 pruebas de integración | `dotnet publish` y `dotnet test` |
+| **Pendiente** | Despliegue de la API en Render y de la base en Neon (o Supabase) | Requiere tus cuentas; ver [opciones comparadas](DEPLOY_NETLIFY_RENDER_SUPABASE.md#opciones-gratuitas-comparadas-revisado-en-diciembre-de-2026) |
 | **Pendiente** | Respaldos restaurables, aviso de privacidad, retención y tokens por dispositivo | Decisiones institucionales |
 | **No probado** | Carga concurrente real y límites de tasa en producción | — |
 | **No probado** | Pantalla de revisión de atenciones ("pendiente de revisión") | No implementada |

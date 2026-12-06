@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 — 2026-12-06
+
+### AppMovil
+- Configuración de sincronización en un bloque plegable (**Registros guardados → Configuración de sincronización (avanzado)**), cerrado por defecto.
+- Tras finalizar un registro: botones **Crear nuevo registro** y **Ver registros guardados**.
+- Registros guardados como tarjetas con paciente, folio, fecha y hora, edad, peso, sexo, sangre, urgencia y triage. El estado de sincronización va en cada tarjeta.
+- Campos de fecha y hora sin texto cortado.
+- Service Worker `v3`.
+
+### Documentación
+- Comparación de opciones gratuitas para desplegar la API (Render, Koyeb, Google Cloud Run) y la base de datos (Neon, Supabase, Render PostgreSQL), con sus límites y riesgos.
+
 ## 1.0.0 — 2026-12-06
 
 ### AppMovil
@@ -18,6 +30,10 @@
 - Seguridad: token de dispositivo, roles, CORS restringido, límites de tasa, bloqueo de cuenta, cabeceras de seguridad, auditoría de exportaciones.
 - Pruebas de integración (11).
 - Dockerfile, blueprint de Render y guía de despliegue gratuito.
+
+### Publicación
+- Repositorio: https://github.com/ZeusRed/Prehospitalaria (fusionado con la PWA anterior, sin sobrescribir).
+- App publicada en GitHub Pages: https://zeusred.github.io/Prehospitalaria/ (verificada offline).
 
 ### Pendiente
 - Pruebas en dispositivos reales iOS y Android.
