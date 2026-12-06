@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — 2026-12-06
+
+### AppMovil
+- Botones de finalizar reacomodados: **Finalizar** a todo el ancho, acciones secundarias en fila y **Borrar todo** separado.
+- Sin endpoint configurado o sin conexión se ocultan **Intentar subir pendientes** y **Subir este registro**. Los botones que funcionan sin red (finalizar, actualizar resumen, imprimir) siguen visibles.
+- Service Worker `v4`.
+
 ## 1.1.0 — 2026-12-06
 
 ### AppMovil
