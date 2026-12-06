@@ -152,3 +152,10 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;width:
 .fin-foot .btn{text-align:center;display:block}
 .btn.o.danger{border-color:#b42318;color:#b42318}
 @media(max-width:380px){.fin-grid,.fin-foot{grid-template-columns:1fr}}
+
+/* Finalizar: bloque principal y sección aparte de otras acciones */
+.fin-primary{display:grid;gap:10px;margin-top:16px}
+.fin-extra{margin-top:24px;padding:14px;border:1px dashed var(--line);border-radius:14px}
+.fin-extra>.l{margin-bottom:10px}
+.fin-extra .fin-sim{margin:12px 0 0}
+.fin-extra .fin-foot{border-top:0;padding-top:0;margin-top:12px}

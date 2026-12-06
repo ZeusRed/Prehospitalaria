@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2 — 2026-12-06
+
+### AppMovil
+- Bloque principal con **Finalizar registro** y **Crear nuevo registro** siempre visibles.
+- Sección aparte **Otras acciones** con actualizar resumen, imprimir, simular sin conexión y borrar todo.
+- Service Worker `v5`.
+
 ## 1.1.1 — 2026-12-06
 
 ### AppMovil

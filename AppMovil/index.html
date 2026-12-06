@@ -116,20 +116,24 @@
 <section class="step" id="s6"><div class="card">
   <h2><i>6</i>Finalizar y enviar</h2><p class="hint">Con internet se envía al servidor. Sin internet se guarda un archivo en tu dispositivo.</p>
   <textarea id="sum" readonly></textarea>
-  <div class="fin-sim no"><label><input type="checkbox" id="sim"> Simular que no hay conexión</label></div>
-  <div class="fin-main no"><button class="btn btn-xl" type="button" id="fin">Finalizar registro</button></div>
-  <div class="fin-grid no">
-    <button class="btn o" type="button" id="up">Actualizar resumen</button>
-    <button class="btn o" type="button" id="pr">Imprimir</button>
+  <div class="fin-primary no">
+    <button class="btn btn-xl" type="button" id="fin">Finalizar registro</button>
+    <button class="btn o btn-xl" type="button" id="nw2">Crear nuevo registro</button>
   </div>
   <div class="ok" id="nx" hidden></div>
   <div class="fin-grid" id="afterFin" hidden>
-    <button class="btn btn-xl" type="button" id="nw2">Crear nuevo registro</button>
     <a class="btn o" href="#s7" id="verRegs">Ver registros guardados</a>
   </div>
-  <div class="fin-foot no">
-    <button class="btn o" type="button" id="nw">Nuevo registro</button>
-    <button class="btn o danger" type="button" id="cl">Borrar todo</button>
+  <div class="fin-extra no">
+    <div class="l">Otras acciones</div>
+    <div class="fin-grid">
+      <button class="btn o" type="button" id="up">Actualizar resumen</button>
+      <button class="btn o" type="button" id="pr">Imprimir</button>
+    </div>
+    <div class="fin-sim"><label><input type="checkbox" id="sim"> Simular que no hay conexión</label></div>
+    <div class="fin-foot">
+      <button class="btn o danger" type="button" id="cl">Borrar todo</button>
+    </div>
   </div>
   <div class="l" style="margin-top:18px">Envíos de esta sesión</div>
   <ul class="hl" id="hl"><li>Aún no hay envíos.</li></ul>
