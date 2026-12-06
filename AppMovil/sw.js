@@ -1,7 +1,7 @@
 // Service Worker de AppMovil.
 // IMPORTANTE: al cambiar cualquier archivo de AppMovil, sube VERSION para que los
 // navegadores descarguen la nueva versión. IndexedDB (registros y borradores) nunca se borra aquí.
-const VERSION = 'v5';
+const VERSION = 'v7';
 const SHELL_CACHE = `prehospitalaria-shell-${VERSION}`;
 const APP_SHELL = [
   './',

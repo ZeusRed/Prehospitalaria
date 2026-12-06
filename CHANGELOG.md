@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.3 — 2026-12-06
+
+### AppMovil
+- Signos vitales en tarjetas por toma (antes una tabla que no cabía en teléfono). Hora a todo el ancho; campos de dos columnas.
+- Presión arterial acepta formato `120/80` con teclado de texto.
+- Service Worker `v7`.
+
 ## 1.1.2 — 2026-12-06
 
 ### AppMovil

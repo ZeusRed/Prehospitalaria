@@ -12,7 +12,7 @@ const mk=(g,o,m)=>o.split('|').map(x=>`<label><input type="${m?'checkbox':'radio
 $$('.chips').forEach(c=>c.innerHTML=mk(c.dataset.g,c.dataset.o,c.dataset.m));
 // signos vitales
 const SVC=['Hora','F.C.','F.R.','T.A.','Temp.','SpO₂'],SVH=['Hora','F.C. lpm','F.R. rpm','T.A. mmHg','Temp. °C','SpO₂ %'];
-$('#vt').innerHTML='<tr>'+SVH.map(c=>`<th>${c}</th>`).join('')+'</tr>'+[0,1,2,3].map(r=>'<tr>'+SVH.map((c,j)=>`<td><input ${j?'inputmode="decimal"':'type="time"'} data-k="sv_${r}_${j}" aria-label="${c}, toma ${r+1}"></td>`).join('')+'</tr>').join('');
+$('#vt').innerHTML=[0,1,2,3].map(r=>`<div class="toma"><div class="toma-h">Toma ${r+1}</div><div class="toma-g">`+SVH.map((c,j)=>`<label class="vf"><span>${c}</span><input ${j===0?'type="time"':j===3?'inputmode="text" placeholder="120/80"':'inputmode="decimal"'} data-k="sv_${r}_${j}" aria-label="${c}, toma ${r+1}"></label>`).join('')+'</div></div>').join('');
 const restore=()=>{$$('[data-k]').forEach(e=>{if(S[e.dataset.k]!=null)e.value=S[e.dataset.k]});$$('.chips input').forEach(i=>{i.checked=(S[i.name]||[]).includes(i.value)})};
 addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;done=false;save()}if(e.target.id==='recordSearch')renderRecords()});
 addEventListener('change',e=>{const t=e.target;if(t.closest('.chips')){S[t.name]=$$(`input[name="${t.name}"]:checked`).map(x=>x.value);done=false;save()}if(e.target.name&&/^g[vom]$/.test(e.target.name))gtU()});
