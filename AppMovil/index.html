@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("pre_th")||"light"}catch(e){}</script>
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atención prehospitalaria</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b3a66">
+<link rel="icon" href="./assets/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Atención APH">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body class="lock">
+<div id="lg"><button class="tg" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><span class="k"><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button><div class="lgw">
+  <div class="brand"><div class="logo"><img src="assets/logo.jpeg" alt="Logotipo Primeros Auxilios · Atención Prehospitalaria" width="78" height="78"></div>
+    <h1>Notas de atención prehospitalaria</h1><p>Registra cada atención, con o sin internet.</p></div>
+  <div class="lgc card">
+    <h2 id="lh" style="margin:0">Iniciar sesión</h2>
+    <label class="f" id="lreg" hidden>Nombre completo<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/><circle cx="12" cy="7" r="4"/></svg><input id="ln" autocomplete="name"></span></label>
+    <label class="f">Usuario<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></span></label>
+    <label class="f">Contraseña<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="lp" type="password" autocomplete="current-password"><button type="button" id="eye">Ver</button></span></label>
+    <div class="err" id="le" role="alert"></div>
+    <button class="btn lgb" type="button" id="lgb"><span class="sp"></span><span id="lgt">Ingresar</span></button>
+    <button class="lnk" type="button" id="lsw">Crear cuenta nueva</button>
+    <p class="hint" style="margin:0">Las cuentas se guardan solo en este dispositivo.</p>
+  </div>
+  <div class="lok"><svg viewBox="0 0 52 52" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="22" opacity=".35"/><path class="ck" d="M15 27l8 8 14-17"/></svg><h2 id="lkn">Hola</h2><p>Preparando tu registro…</p></div>
+</div></div>
+<div id="md" hidden><div class="card"><p id="mt"></p><div class="row"><button class="btn" id="my" type="button">Sí, continuar</button><button class="btn o" id="mn" type="button">Cancelar</button></div></div></div>
+<header>
+  <div class="top"><b>Atención prehospitalaria</b><div class="r"><small id="st">0 campos</small><button class="tg" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><span class="k"><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button><span id="net">En línea</span><button class="mini" id="nwh" type="button">+ Nuevo</button><small id="un"></small><button id="out" type="button">Salir</button></div></div>
+  <nav id="nav">
+    <a href="#s1">Datos</a><a href="#s2">Signos</a><a href="#s3">Historial</a><a href="#s4">Glasgow</a><a href="#s5">Cuerpo</a><a href="#s7">Registros</a><a href="#s6">Enviar</a>
+  </nav>
+  <div class="ecg" aria-hidden="true">
+    <svg viewBox="0 0 100 16" preserveAspectRatio="none">
+      <path vector-effect="non-scaling-stroke" d="M0 8H8l1.5-6 2 12 1.5-6H28l1.5-6 2 12 1.5-6H48l1.5-6 2 12 1.5-6H68l1.5-6 2 12 1.5-6H88l1.5-6 2 12 1.5-6H100"/>
+    </svg>
+    <div class="cover" id="cv"></div>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Notas de atención prehospitalaria</h1>
+  <p>Llena cada paso mientras bajas. Todo se guarda solo en este dispositivo.</p>
+  <a class="btn" href="#s1">Empezar registro</a>
+</div>
+
+<section class="step" id="s1"><div class="card">
+  <h2><i>1</i>Datos</h2><p class="hint">Fecha, paciente y tipo de urgencia.</p>
+  <div class="grid">
+    <label class="f">Registro N°<input data-k="num" value="0001" inputmode="numeric"></label>
+    <label class="f">Fecha<input type="date" data-k="fecha"></label>
+    <label class="f">Hora<input type="time" data-k="hora"></label>
+    <label class="f w">Nombre del paciente<input data-k="nombre" autocomplete="off"></label>
+    <label class="f">Edad<input type="number" inputmode="numeric" data-k="edad" min="0"></label>
+    <label class="f">Peso (kg)<input type="number" inputmode="decimal" data-k="peso" min="0"></label>
+  </div>
+  <div class="row no" style="margin:6px 0 14px"><button class="btn o" type="button" id="now">Poner fecha y hora actual</button></div>
+  <div class="f"><span class="l">Sexo</span><div class="chips" data-g="sexo" data-o="Masculino|Femenino|Otro"></div></div>
+  <div class="f" style="margin-top:12px"><span class="l">Tipo de sangre</span><div class="chips" data-g="sang" data-o="A+|A-|B+|B-|AB+|AB-|O+|O-"></div></div>
+  <div class="f" style="margin-top:12px"><span class="l">Tipo de urgencia</span><div class="chips" data-g="urg" data-o="Médica|Trauma"></div></div>
+  <div class="f" style="margin-top:12px"><span class="l">Triage</span><div class="chips" data-g="triage" data-o="Rojo|Amarillo|Verde|Negro"></div></div>
+</div></section>
+
+<section class="step" id="s2"><div class="card">
+  <h2><i>2</i>Signos vitales</h2><p class="hint">Anota la hora y los valores de cada toma.</p>
+  <div class="tw"><table id="vt"></table></div>
+</div></section>
+
+<section class="step" id="s3"><div class="card">
+  <h2><i>3</i>Historial</h2><p class="hint">Antecedentes del paciente y qué pasó.</p>
+  <div class="grid">
+    <label class="f w">Alergias<input data-k="alerg" autocomplete="off"></label>
+    <label class="f w">Medicamentos (Meds)<input data-k="meds" autocomplete="off"></label>
+    <label class="f w">Patologías<input data-k="pat" autocomplete="off"></label>
+    <label class="f w">Alimento (última ingesta)<input data-k="alim" autocomplete="off"></label>
+    <label class="f w">Evento<textarea data-k="evento"></textarea></label>
+  </div>
+</div></section>
+
+<section class="step" id="s4"><div class="card">
+  <h2><i>4</i>Escala de Glasgow</h2><p class="hint">Elige una opción en cada respuesta; el total se suma solo.</p>
+  <div class="f"><span class="l">Respuesta verbal</span><div class="chips" data-g="gv" data-o="Orientado (5)|Confuso (4)|Palabras inapropiadas (3)|Ruidos incomprensibles (2)|Sin respuesta (1)"></div></div>
+  <div class="f" style="margin-top:14px"><span class="l">Respuesta ocular</span><div class="chips" data-g="go" data-o="Espontánea (4)|Orden verbal (3)|Dolor (2)|Sin respuesta (1)"></div></div>
+  <div class="f" style="margin-top:14px"><span class="l">Respuesta motora</span><div class="chips" data-g="gm" data-o="Obedece (6)|Ubica el dolor (5)|Aleja del dolor (4)|Decorticación (3)|Decerebración (2)|Sin respuesta (1)"></div></div>
+  <div class="ok" id="gt">Total Glasgow: 0 / 15</div>
+  <div class="row no"><button class="btn o" type="button" id="gk">Guardar medición</button></div>
+  <div class="tw" style="margin-top:10px"><table class="gt">
+    <tr><th>Hora</th><td><input type="time" data-k="gh_0" aria-label="Hora medición 1"></td><td><input type="time" data-k="gh_1" aria-label="Hora medición 2"></td><td><input type="time" data-k="gh_2" aria-label="Hora medición 3"></td><td><input type="time" data-k="gh_3" aria-label="Hora medición 4"></td></tr>
+    <tr><th>Puntos</th><td><input type="number" inputmode="numeric" min="3" max="15" data-k="gp_0" aria-label="Puntos medición 1"></td><td><input type="number" inputmode="numeric" min="3" max="15" data-k="gp_1" aria-label="Puntos medición 2"></td><td><input type="number" inputmode="numeric" min="3" max="15" data-k="gp_2" aria-label="Puntos medición 3"></td><td><input type="number" inputmode="numeric" min="3" max="15" data-k="gp_3" aria-label="Puntos medición 4"></td></tr>
+  </table></div>
+</div></section>
+
+
+
+
+
+<section class="step" id="s5"><div class="card">
+  <h2><i>5</i>Cuerpo humano</h2><p class="hint">Elige el tipo y toca el cuerpo donde está la lesión.</p>
+  <div class="body">
+    <div class="chips" data-g="ltipo" id="lt" data-o="Contusión|Herida|Quemadura|Fractura|Esguince"></div>
+    <div id="bd" role="img" aria-label="Diagrama del cuerpo, frente y espalda"><span class="lb" style="left:25%">Frente</span><span class="lb" style="left:75%">Espalda</span></div>
+    <ul class="les" id="ll"></ul>
+  </div>
+  
+</div></section>
+
+
+
+<section class="step" id="s6"><div class="card">
+  <h2><i>6</i>Finalizar y enviar</h2><p class="hint">Con internet se envía al servidor. Sin internet se guarda un archivo en tu dispositivo.</p>
+  <textarea id="sum" readonly></textarea>
+  <label class="f no" style="flex-direction:row;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" id="sim" style="width:auto;min-height:0"> Simular que no hay conexión</label>
+  <div class="row no">
+    <button class="btn" type="button" id="fin">Finalizar registro</button>
+    <button class="btn o" type="button" id="up">Actualizar resumen</button>
+    <button class="btn o" type="button" id="pr">Imprimir</button>
+  </div>
+  <div class="ok" id="nx" hidden></div>
+  <div class="row no"><button class="btn" type="button" id="nw">Nuevo registro</button><button class="btn o" type="button" id="cl">Borrar todo</button></div>
+  <div class="l" style="margin-top:18px">Envíos de esta sesión</div>
+  <ul class="hl" id="hl"><li>Aún no hay envíos.</li></ul>
+</div></section>
+
+<section class="step" id="s7"><div class="card">
+  <h2><i>7</i>Registros guardados en este teléfono</h2>
+  <p class="hint">Consulta las atenciones guardadas localmente, revisa su estado y descarga una copia individual. Los registros permanecen aquí aunque todavía no exista el servidor.</p>
+  <div class="row no" style="margin-bottom:12px"><button class="btn o" id="refreshRecords" type="button">Actualizar lista</button><button class="btn o" id="exportAll" type="button">Exportar concentrado JSON</button><button class="btn" id="syncAll" type="button">Intentar subir pendientes</button></div>
+  <label class="f">Buscar por folio, paciente o estado<input id="recordSearch" type="text" placeholder="Escribe para filtrar..."></label>
+  <div class="ok" id="recordSummary" style="margin:12px 0"></div>
+  <div id="recordList" class="record-list"><p class="hint">Cargando registros locales…</p></div>
+  <div class="sep"></div>
+  <h3 style="margin:0 0 8px">Configuración de sincronización</h3>
+  <p class="hint">Escribe la URL base del servidor (por ejemplo https://tu-api.onrender.com). Guardar no envía nada: primero pulsa “Probar conexión”. Los pendientes se reintentan al abrir la app o recuperar la red.</p>
+  <label class="f">URL base del servidor (HTTPS)<input id="endpointUrl" type="url" inputmode="url" placeholder="https://tu-api.onrender.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="f">Token de acceso (opcional; solo si el servidor lo exige)<input id="apiToken" type="password" autocomplete="off" spellcheck="false"></label><div class="row no" style="margin-top:10px"><button class="btn o" id="saveEndpoint" type="button">Guardar configuración</button><button class="btn o" id="testEndpoint" type="button">Probar conexión</button></div>
+  <p class="hint" id="apiStatus" role="status">API no configurada. Los registros se conservarán localmente.</p>
+</div></section>
+<footer>Registro de apoyo. Revisa los datos antes de entregarlos. La información se almacena en este navegador y dispositivo.</footer>
+
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

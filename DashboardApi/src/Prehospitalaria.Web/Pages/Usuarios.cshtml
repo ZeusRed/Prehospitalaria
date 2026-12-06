@@ -1,0 +1,49 @@
+@page
+@model Prehospitalaria.Web.Pages.UsuariosModel
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<h1>Usuarios del dashboard</h1>
+<p class="ayuda">Los capturistas no tienen cuenta aquí: capturan desde la app móvil con el token del dispositivo.</p>
+
+<section class="panel">
+    <h2>Nuevo usuario</h2>
+    <form method="post" asp-page-handler="Crear" class="filtros">
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+        <label>Usuario<input asp-for="Nuevo.Usuario" autocomplete="off" /></label>
+        <label>Nombre<input asp-for="Nuevo.Nombre" /></label>
+        <label>Contraseña (mín. 12)<input asp-for="Nuevo.Password" type="password" autocomplete="new-password" /></label>
+        <label>Rol
+            <select asp-for="Nuevo.Rol">
+                <option value="Consulta">Consulta</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </label>
+        <div class="acciones"><button type="submit" class="btn">Crear usuario</button></div>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="tabla-wrap">
+    <table class="tabla">
+        <thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var f in Model.Filas)
+            {
+                <tr>
+                    <td>@f.Usuario</td>
+                    <td>@f.Nombre</td>
+                    <td>@f.Rol</td>
+                    <td>@(f.Activo ? "Activo" : "Desactivado")</td>
+                    <td>
+                        <form method="post" asp-page-handler="Activar" asp-route-id="@f.Id">
+                            <button type="submit" class="btn secundario">@(f.Activo ? "Desactivar" : "Activar")</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+</section>

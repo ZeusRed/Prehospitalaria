@@ -1,0 +1,27 @@
+# Blueprint de Render (plan gratuito). NO contiene secretos: los valores con "sync: false" se piden en el panel de Render.
+# Si el repositorio raíz es SistemaAtencionPrehospitalaria, en el servicio fija "Root Directory" = DashboardApi.
+services:
+  - type: web
+    name: prehospitalaria-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Database__Provider
+        value: Postgres
+      - key: Database__MigrateOnStartup
+        value: "false"          # ponerlo en "true" solo para el primer despliegue o tras una migración nueva, y luego devolverlo a "false"
+      - key: ConnectionStrings__Default
+        sync: false             # cadena de Supabase (pooler, SSL obligatorio)
+      - key: Ingest__ApiToken
+        sync: false             # token de dispositivos; generar uno largo y aleatorio
+      - key: Cors__AllowedOrigins
+        sync: false             # p. ej. https://usuario.github.io (sin barra final, separados por coma)
+      - key: Seed__AdminUser
+        sync: false             # solo se usa si aún no existe ningún administrador
+      - key: Seed__AdminPassword
+        sync: false             # mínimo 12 caracteres

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>@ViewData["Title"] · Atención prehospitalaria</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="icon" href="~/assets/logo.jpeg" type="image/jpeg" />
+</head>
+<body>
+<header class="cabecera">
+    <div class="marca">
+        <img src="~/assets/logo.jpeg" alt="Logotipo Primeros Auxilios · Atención Prehospitalaria" width="44" height="44" />
+        <div>
+            <strong>Atención prehospitalaria</strong>
+            <small>Panel administrativo</small>
+        </div>
+    </div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <nav class="menu" aria-label="Principal">
+            <a asp-page="/Index">Resumen</a>
+            <a asp-page="/Atenciones/Index">Atenciones</a>
+            @if (User.IsInRole(RoleNames.Admin))
+            {
+                <a asp-page="/Usuarios">Usuarios</a>
+            }
+        </nav>
+        <div class="sesion">
+            <span>@User.Identity.Name</span>
+            <form asp-page="/Account/Logout" method="post">
+                <button type="submit" class="btn secundario">Salir</button>
+            </form>
+        </div>
+    }
+</header>
+<main class="contenedor">
+    @RenderBody()
+</main>
+<footer class="pie">
+    Información clínica confidencial. Solo para uso autorizado. Prototipo: no usar con datos reales sin controles institucionales.
+</footer>
+</body>
+</html>

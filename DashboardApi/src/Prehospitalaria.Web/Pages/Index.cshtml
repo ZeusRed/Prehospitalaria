@@ -1,0 +1,47 @@
+@page
+@model Prehospitalaria.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Resumen";
+    var r = Model.Resumen;
+    var maxDia = Math.Max(1, r.PorDia.Count == 0 ? 1 : r.PorDia.Max(d => d.Total));
+}
+
+<h1>Resumen de atenciones recibidas</h1>
+<p class="ayuda">Solo se cuentan atenciones que ya llegaron al servidor. Los registros que siguen únicamente en teléfonos no aparecen aquí.</p>
+
+<section class="tarjetas">
+    <div class="tarjeta"><span>Total</span><strong>@r.Total</strong></div>
+    <div class="tarjeta"><span>Hoy</span><strong>@r.Hoy</strong></div>
+    <div class="tarjeta"><span>Últimos 7 días</span><strong>@r.Ultimos7</strong></div>
+    <div class="tarjeta"><span>Últimos 30 días</span><strong>@r.Ultimos30</strong></div>
+</section>
+
+<section class="panel">
+    <h2>Atenciones por fecha (últimos 30 días)</h2>
+    <div class="barras" role="img" aria-label="Atenciones por día en los últimos 30 días">
+        @foreach (var d in r.PorDia)
+        {
+            <div class="barra" title="@d.Dia.ToString("dd/MM/yyyy"): @d.Total">
+                <i style="height:@(d.Total * 100 / maxDia)%"></i>
+                <small>@d.Dia.Day</small>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Por tipo de urgencia</h2>
+    @if (r.PorUrgencia.Count == 0)
+    {
+        <p class="ayuda">Aún no hay atenciones recibidas.</p>
+    }
+    @foreach (var u in r.PorUrgencia)
+    {
+        var pct = r.Total == 0 ? 0 : u.Total * 100 / r.Total;
+        <div class="fila-barra">
+            <span>@u.Etiqueta</span>
+            <div class="pista"><i style="width:@pct%"></i></div>
+            <b>@u.Total</b>
+        </div>
+    }
+</section>

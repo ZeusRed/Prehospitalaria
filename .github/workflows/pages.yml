@@ -1,0 +1,46 @@
+# Publica la app móvil (AppMovil) en GitHub Pages con HTTPS, gratis.
+# Requisito en GitHub: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+name: Publicar AppMovil en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['AppMovil/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar el sitio (solo la carpeta AppMovil)
+        run: |
+          test -f AppMovil/index.html
+          test -f AppMovil/sw.js
+          touch AppMovil/.nojekyll
+
+      - name: Subir artefacto
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: AppMovil
+
+      - name: Desplegar
+        id: deployment
+        uses: actions/deploy-pages@v4

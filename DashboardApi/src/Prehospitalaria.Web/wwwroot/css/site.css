@@ -1,0 +1,49 @@
+:root{--azul:#0b3a66;--azul2:#1f6fd1;--fondo:#f3f7fb;--texto:#14273d;--borde:#d6e1ee;--rojo:#b42318;--ok:#0f7a3c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.45}
+a{color:var(--azul2)}
+h1{font-size:1.5rem;margin:.6rem 0}
+h2{font-size:1.1rem;margin:.2rem 0 .8rem}
+.cabecera{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--azul);color:#fff;padding:10px 18px}
+.marca{display:flex;gap:10px;align-items:center}
+.marca img{border-radius:50%;background:#fff}
+.marca small{display:block;opacity:.8}
+.menu{display:flex;gap:14px;flex-wrap:wrap}
+.menu a{color:#fff;text-decoration:none;font-weight:600;padding:4px 2px;border-bottom:2px solid transparent}
+.menu a:hover{border-bottom-color:#fff}
+.sesion{display:flex;gap:10px;align-items:center}
+.contenedor{max-width:1100px;margin:0 auto;padding:16px}
+.pie{text-align:center;font-size:.8rem;color:#4a5f78;padding:18px}
+.panel{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:16px;margin:14px 0}
+.ayuda{color:#4a5f78;font-size:.92rem}
+.error{color:var(--rojo);font-size:.9rem}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tarjeta{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px}
+.tarjeta span{display:block;color:#4a5f78;font-size:.85rem}
+.tarjeta strong{font-size:1.8rem;color:var(--azul)}
+.barras{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:6px;border-bottom:1px solid var(--borde)}
+.barra{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.barra i{display:block;width:100%;min-height:2px;background:var(--azul2);border-radius:4px 4px 0 0}
+.barra small{font-size:.65rem;color:#4a5f78;margin-top:2px}
+.fila-barra{display:grid;grid-template-columns:140px 1fr 50px;gap:10px;align-items:center;margin:8px 0}
+.pista{background:#e8effa;border-radius:8px;height:14px;overflow:hidden}
+.pista i{display:block;height:100%;background:var(--azul2)}
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
+input,select{font:inherit;padding:9px 10px;border:1px solid #b7c7da;border-radius:10px;background:#fff;color:var(--texto);min-height:40px}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acciones-export{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.btn{display:inline-block;background:var(--azul);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;min-height:40px}
+.btn.secundario{background:#fff;color:var(--azul);border:1px solid #b7c7da}
+.tabla-wrap{overflow-x:auto;background:#fff;border:1px solid var(--borde);border-radius:14px}
+.tabla{width:100%;border-collapse:collapse;font-size:.92rem}
+.tabla th,.tabla td{padding:9px 10px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top}
+.tabla th{background:#eef4fb;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:#34506e}
+.paginacion{display:flex;gap:12px;align-items:center;justify-content:center;margin:14px 0}
+.acceso{max-width:380px;margin:40px auto}
+.acceso form{display:flex;flex-direction:column;gap:12px}
+.datos{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}
+.datos dt{font-weight:700;color:#34506e}
+.datos dd{margin:0;word-break:break-word}
+code{background:#eef4fb;padding:1px 5px;border-radius:6px;font-size:.85rem}
+@media (max-width:640px){.fila-barra{grid-template-columns:100px 1fr 40px}.cabecera{padding:10px}}

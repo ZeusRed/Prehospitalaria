@@ -1,0 +1,13 @@
+bin/
+obj/
+TestResults/
+*.db
+*.db-shm
+*.db-wal
+.vs/
+.vscode/
+.idea/
+*.user
+.env
+appsettings.*.local.json
+node_modules/

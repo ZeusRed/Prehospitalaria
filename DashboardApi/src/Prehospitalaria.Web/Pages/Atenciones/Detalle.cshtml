@@ -1,0 +1,38 @@
+@page
+@model Prehospitalaria.Web.Pages.Atenciones.DetalleModel
+@{
+    ViewData["Title"] = "Detalle de atención";
+    var r = Model.Registro!;
+}
+
+<p><a asp-page="/Atenciones/Index">← Volver al listado</a></p>
+<h1>Detalle de atención</h1>
+<p class="ayuda">Contiene información clínica confidencial. Cada exportación queda registrada en auditoría.</p>
+
+<section class="panel">
+    <dl class="datos">
+        <dt>ID del servidor</dt><dd>@r.Id</dd>
+        <dt>ID del dispositivo</dt><dd>@r.ClientRecordId</dd>
+        <dt>Versión de esquema</dt><dd>@r.SchemaVersion</dd>
+        <dt>Operador</dt><dd>@r.Usuario</dd>
+        <dt>Registrado por</dt><dd>@(r.RegistradoPor ?? "—")</dd>
+        <dt>Fecha de atención</dt><dd>@(r.FechaAtencion?.ToString("yyyy-MM-dd") ?? "—")</dd>
+        <dt>Creado en el dispositivo (UTC)</dt><dd>@(r.CreatedAtLocal?.ToString("yyyy-MM-dd HH:mm") ?? "—")</dd>
+        <dt>Recibido en el servidor (UTC)</dt><dd>@r.ReceivedAt.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+    </dl>
+</section>
+
+<section class="panel">
+    <h2>Todos los campos recibidos</h2>
+    <div class="tabla-wrap">
+    <table class="tabla">
+        <thead><tr><th>Campo</th><th>Valor</th></tr></thead>
+        <tbody>
+            @foreach (var c in Model.Campos)
+            {
+                <tr><td><code>@c.Key</code></td><td>@(string.IsNullOrEmpty(c.Value) ? "—" : c.Value)</td></tr>
+            }
+        </tbody>
+    </table>
+    </div>
+</section>

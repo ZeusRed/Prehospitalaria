@@ -1,0 +1,65 @@
+@page
+@model Prehospitalaria.Web.Pages.Atenciones.IndexModel
+@{
+    ViewData["Title"] = "Atenciones";
+}
+
+<h1>Atenciones recibidas</h1>
+
+<form method="get" class="filtros panel" role="search">
+    <label>Folio, ID o paciente<input type="search" name="Q" value="@Model.Q" maxlength="100" /></label>
+    <label>Fecha desde<input type="date" name="Desde" value="@Model.Desde?.ToString("yyyy-MM-dd")" /></label>
+    <label>Fecha hasta<input type="date" name="Hasta" value="@Model.Hasta?.ToString("yyyy-MM-dd")" /></label>
+    <label>Urgencia<input type="text" name="Urgencia" value="@Model.Urgencia" maxlength="40" /></label>
+    <label>Operador (usuario)<input type="text" name="Usuario" value="@Model.Usuario" maxlength="100" /></label>
+    <div class="acciones">
+        <button type="submit" class="btn">Buscar</button>
+        <a class="btn secundario" asp-page="/Atenciones/Index">Limpiar</a>
+    </div>
+</form>
+
+<div class="acciones-export">
+    <span>@Model.Total resultado(s)</span>
+    <a class="btn secundario" href="/api/v1/atenciones/export@(Model.Query(null, "csv"))">Exportar CSV</a>
+    <a class="btn secundario" href="/api/v1/atenciones/export@(Model.Query(null, "json"))">Exportar JSON</a>
+</div>
+
+<div class="tabla-wrap">
+<table class="tabla">
+    <thead>
+        <tr>
+            <th>Folio</th><th>Paciente</th><th>Operador</th><th>Fecha</th><th>Urgencia</th><th>Recibido (UTC)</th><th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model.Items)
+        {
+            <tr>
+                <td>@(a.Folio ?? "—")</td>
+                <td>@(a.Paciente ?? "—")</td>
+                <td>@a.Usuario</td>
+                <td>@(a.FechaAtencion?.ToString("yyyy-MM-dd") ?? "—")</td>
+                <td>@(a.Urgencia ?? "—")</td>
+                <td>@a.ReceivedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td><a href="/Atenciones/Detalle?id=@a.Id">Ver</a></td>
+            </tr>
+        }
+        @if (Model.Items.Count == 0)
+        {
+            <tr><td colspan="7" class="ayuda">No hay atenciones con esos filtros.</td></tr>
+        }
+    </tbody>
+</table>
+</div>
+
+<nav class="paginacion" aria-label="Paginación">
+    @if (Model.Pagina > 1)
+    {
+        <a class="btn secundario" href="/Atenciones/Index@(Model.Query(Model.Pagina - 1))">Anterior</a>
+    }
+    <span>Página @Model.Pagina de @Model.TotalPaginas</span>
+    @if (Model.Pagina < Model.TotalPaginas)
+    {
+        <a class="btn secundario" href="/Atenciones/Index@(Model.Query(Model.Pagina + 1))">Siguiente</a>
+    }
+</nav>
